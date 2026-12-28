@@ -6,17 +6,10 @@
 #include <stdlib.h>
 #include <time.h>
 
-#ifdef _WIN32
-#include <windows.h>
-typedef HMODULE LibHandle;
-#define LIB_ARRAY "libarray.dll"
-#define LIB_MATRIX "libmatrix.dll"
-#else
 #include <dlfcn.h>
 typedef void *LibHandle;
 #define LIB_ARRAY "./libarray.so"
 #define LIB_MATRIX "./libmatrix.so"
-#endif
 
 typedef void (*ArrayFunc)(int *, int);
 typedef void (*MatrixFunc)(int[][6], int, int);
